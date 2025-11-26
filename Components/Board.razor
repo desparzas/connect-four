@@ -82,11 +82,11 @@
                     <span></span>
                 </span>
             }
+            @for (var i = 0; i < 42; i++)
+            {
+                <span class="@pieces[i]" aria-hidden="true"></span>
+            }
         </div>
-        @for (var i = 0; i < 42; i++)
-        {
-            <span class="@pieces[i]" aria-hidden="true"></span>
-        }
     </div>
 </div>
 
