@@ -1,1 +1,353 @@
-div{position:relative}nav{top:4em;width:30em;display:inline-flex;flex-direction:row;margin-left:10px}nav span{width:4em;text-align:center;cursor:pointer;font-size:1em}div.board{margin-top:1em;flex-wrap:wrap;width:30em;height:24em;overflow:hidden;display:inline-flex;flex-direction:row;flex-wrap:wrap;z-index:-5;row-gap:0;pointer-events:none;border-left:10px solid var(--board-bg)}span.container{width:4em;height:4em;margin:0;padding:4px;overflow:hidden;background-color:transparent;position:relative;z-index:-2;pointer-events:none}.container span{width:3.5em;height:3.5em;border-radius:50%;box-shadow:0 0 0 3em var(--board-bg);left:0;position:absolute;display:block;z-index:5;pointer-events:none}.player1,.player2{width:3.5em;height:3.5em;border-radius:50%;left:0;top:0;position:absolute;display:block;z-index:-8}.player1{background-color:var(--player1);animation-timing-function:cubic-bezier(.5,.05,1,.5);animation-iteration-count:1;animation-fill-mode:forwards;box-shadow:0 0 0 4px var(--player1)}.player2{background-color:var(--player2);animation-timing-function:cubic-bezier(.5,.05,1,.5);animation-iteration-count:1;animation-fill-mode:forwards;box-shadow:0 0 0 4px var(--player2)}.col0{left:calc(0em + 9px)}.col1{left:calc(4em + 9px)}.col2{left:calc(8em + 9px)}.col3{left:calc(12em + 9px)}.col4{left:calc(16em + 9px)}.col5{left:calc(20em + 9px)}.col6{left:calc(24em + 9px)}.drop1{animation-duration:1s;animation-name:drop1}.drop2{animation-duration:1.5s;animation-name:drop2}.drop3{animation-duration:1.6s;animation-name:drop3}.drop4{animation-duration:1.7s;animation-name:drop4}.drop5{animation-duration:1.8s;animation-name:drop5}.drop6{animation-duration:1.9s;animation-name:drop6}@keyframes drop1{100%,75%,90%,97%{transform:translateY(1.27em)}80%{transform:translateY(.4em)}95%{transform:translateY(.8em)}99%{transform:translateY(1em)}}@keyframes drop2{100%,75%,90%,97%{transform:translateY(5.27em)}80%{transform:translateY(3.8em)}95%{transform:translateY(4.6em)}99%{transform:translateY(4.9em)}}@keyframes drop3{100%,75%,90%,97%{transform:translateY(9.27em)}80%{transform:translateY(7.2em)}95%{transform:translateY(8.3em)}99%{transform:translateY(8.8em)}}@keyframes drop4{100%,75%,90%,97%{transform:translateY(13.27em)}80%{transform:translateY(10.6em)}95%{transform:translateY(12em)}99%{transform:translateY(12.7em)}}@keyframes drop5{100%,75%,90%,97%{transform:translateY(17.27em)}80%{transform:translateY(14em)}95%{transform:translateY(15.7em)}99%{transform:translateY(16.5em)}}@keyframes drop6{100%,75%,90%,97%{transform:translateY(21.27em)}80%{transform:translateY(17.4em)}95%{transform:translateY(19.4em)}99%{transform:translateY(20.4em)}}
+/* ===================================
+   ACCESSIBILITY ENHANCED STYLES
+   Connect Four Game
+   =================================== */
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Main game container */
+.game-container {
+    max-width: 40em;
+    margin: 0 auto;
+    padding: 1.5em;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#game-title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 1em;
+    color: #333;
+}
+
+/* Column controls with improved accessibility */
+.column-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+    margin-bottom: 1em;
+    padding: 0;
+}
+
+.column-button {
+    width: 4em;
+    height: 3em;
+    border: 2px solid #333;
+    background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em;
+}
+
+.column-button:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #e9ecef 0%, #dee2e6 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.column-button:focus {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+}
+
+.column-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.column-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #e9ecef;
+}
+
+.column-number {
+    font-size: 0.7em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0.2em;
+}
+
+/* Game status section */
+.game-status {
+    text-align: center;
+    margin-bottom: 1.5em;
+    min-height: 6em;
+}
+
+.winner-announcement {
+    font-size: 1.8em;
+    color: #28a745;
+    margin-bottom: 1em;
+    animation: celebrate 0.5s ease-in-out;
+    padding: 0.5em;
+    background: #d4edda;
+    border: 2px solid #28a745;
+    border-radius: 8px;
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.reset-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.75em 1.5em;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0.5em;
+    font-weight: bold;
+}
+
+.reset-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.reset-button:focus {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+}
+
+.reset-button.hidden {
+    display: none;
+}
+
+.alert {
+    padding: 0.75em 1em;
+    margin: 0.5em auto;
+    border-radius: 6px;
+    max-width: 30em;
+    font-size: 1em;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border: 2px solid #17a2b8;
+    color: #0c5460;
+}
+
+.current-turn {
+    font-size: 1.2em;
+}
+
+.move-counter {
+    margin-top: 0.5em;
+    padding: 0.5em;
+    background: #f8f9fa;
+    border-radius: 6px;
+    color: #495057;
+}
+
+/* Board wrapper and positioning */
+.board-wrapper {
+    position: relative;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+div.board {
+    margin: 1em auto;
+    flex-wrap: wrap;
+    width: 30em;
+    height: 24em;
+    overflow: hidden;
+    display: inline-flex;
+    flex-direction: row;
+    z-index: 1;
+    row-gap: 0;
+    pointer-events: none;
+    border-left: 10px solid var(--board-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+span.container {
+    width: 4em;
+    height: 4em;
+    margin: 0;
+    padding: 4px;
+    overflow: hidden;
+    background-color: transparent;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.container span {
+    width: 3.5em;
+    height: 3.5em;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3em var(--board-bg);
+    left: 0;
+    position: absolute;
+    display: block;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Player pieces */
+.player1, .player2 {
+    width: 3.5em;
+    height: 3.5em;
+    border-radius: 50%;
+    left: 0;
+    top: 0;
+    position: absolute;
+    display: block;
+    z-index: 4;
+}
+
+.player1 {
+    background-color: var(--player1);
+    animation-timing-function: cubic-bezier(.5, .05, 1, .5);
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    box-shadow: 0 0 0 4px var(--player1), 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.player2 {
+    background-color: var(--player2);
+    animation-timing-function: cubic-bezier(.5, .05, 1, .5);
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    box-shadow: 0 0 0 4px var(--player2), 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Column positions */
+.col0 { left: calc(0em + 9px); }
+.col1 { left: calc(4em + 9px); }
+.col2 { left: calc(8em + 9px); }
+.col3 { left: calc(12em + 9px); }
+.col4 { left: calc(16em + 9px); }
+.col5 { left: calc(20em + 9px); }
+.col6 { left: calc(24em + 9px); }
+
+/* Drop animations */
+.drop1 { animation-duration: 1s; animation-name: drop1; }
+.drop2 { animation-duration: 1.5s; animation-name: drop2; }
+.drop3 { animation-duration: 1.6s; animation-name: drop3; }
+.drop4 { animation-duration: 1.7s; animation-name: drop4; }
+.drop5 { animation-duration: 1.8s; animation-name: drop5; }
+.drop6 { animation-duration: 1.9s; animation-name: drop6; }
+
+@keyframes drop1 {
+    100%, 75%, 90%, 97% { transform: translateY(1.27em); }
+    80% { transform: translateY(.4em); }
+    95% { transform: translateY(.8em); }
+    99% { transform: translateY(1em); }
+}
+
+@keyframes drop2 {
+    100%, 75%, 90%, 97% { transform: translateY(5.27em); }
+    80% { transform: translateY(3.8em); }
+    95% { transform: translateY(4.6em); }
+    99% { transform: translateY(4.9em); }
+}
+
+@keyframes drop3 {
+    100%, 75%, 90%, 97% { transform: translateY(9.27em); }
+    80% { transform: translateY(7.2em); }
+    95% { transform: translateY(8.3em); }
+    99% { transform: translateY(8.8em); }
+}
+
+@keyframes drop4 {
+    100%, 75%, 90%, 97% { transform: translateY(13.27em); }
+    80% { transform: translateY(10.6em); }
+    95% { transform: translateY(12em); }
+    99% { transform: translateY(12.7em); }
+}
+
+@keyframes drop5 {
+    100%, 75%, 90%, 97% { transform: translateY(17.27em); }
+    80% { transform: translateY(14em); }
+    95% { transform: translateY(15.7em); }
+    99% { transform: translateY(16.5em); }
+}
+
+@keyframes drop6 {
+    100%, 75%, 90%, 97% { transform: translateY(21.27em); }
+    80% { transform: translateY(17.4em); }
+    95% { transform: translateY(19.4em); }
+    99% { transform: translateY(20.4em); }
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 0.5em;
+    }
+
+    #game-title {
+        font-size: 1.5em;
+    }
+
+    .column-button {
+        width: 3em;
+        height: 2.5em;
+        font-size: 1em;
+    }
+
+    div.board {
+        transform: scale(0.8);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .column-button {
+        border-width: 3px;
+    }
+
+    .column-button:focus {
+        outline-width: 4px;
+    }
+
+    .alert {
+        border-width: 3px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .column-button,
+    .reset-button,
+    .player1,
+    .player2 {
+        transition: none;
+        animation: none;
+    }
+
+    .winner-announcement {
+        animation: none;
+    }
+}
